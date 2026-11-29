@@ -1,0 +1,100 @@
+{% extends 'predictor/base.html' %}
+{% block title %}Your Premium Report — HealthShield AI{% endblock %}
+{% block content %}
+
+<section class="hs-result-hero">
+  <div class="container text-center" data-reveal>
+    <span class="hs-eyebrow"><i class="bi bi-file-earmark-medical me-1"></i> AI Health Report</span>
+    <h1 class="hs-section-title">Your Premium Estimate is Ready</h1>
+    <p class="hs-section-sub mx-auto">Generated instantly by our Random Forest machine learning model.</p>
+  </div>
+</section>
+
+<section class="hs-section pt-0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <!-- ===== HEADLINE PREMIUM CARD ===== -->
+        <div class="hs-report-hero-card" data-reveal>
+          <div class="hs-report-hero-top">
+            <span><i class="bi bi-cpu me-1"></i> Model: Random Forest Regressor</span>
+            <span class="hs-badge-live"><i class="bi bi-check-circle-fill me-1"></i>Prediction Complete</span>
+          </div>
+          <div class="hs-report-premium-label">Estimated Annual Premium</div>
+          <div class="hs-report-premium-value">₹{{ r.premium|floatformat:0 }}</div>
+          <div class="hs-report-premium-sub">Based on your profile and selected ₹{{ r.cover }} Lakhs cover</div>
+        </div>
+
+        <!-- ===== SUMMARY GRID ===== -->
+        <div class="row g-4 mt-2">
+          <div class="col-md-6">
+            <div class="hs-report-card h-100" data-reveal>
+              <h5><i class="bi bi-person-vcard me-2"></i>Your Profile</h5>
+              <ul class="hs-summary-list">
+                <li><span>Age</span><strong>{{ r.age }} yrs</strong></li>
+                <li><span>Gender</span><strong>{{ r.gender }}</strong></li>
+                <li><span>Height</span><strong>{{ r.height }} cm</strong></li>
+                <li><span>Weight</span><strong>{{ r.weight }} kg</strong></li>
+                <li><span>Insurance Cover</span><strong>₹{{ r.cover }} Lakhs</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="hs-report-card h-100" data-reveal data-reveal-delay="1">
+              <h5><i class="bi bi-heart-pulse me-2"></i>Health Summary</h5>
+              <div class="hs-bmi-display">
+                <div class="hs-bmi-circle hs-tone-{{ r.bmi_tone }}">
+                  <span>{{ r.bmi }}</span>
+                  <small>BMI</small>
+                </div>
+                <div>
+                  <div class="hs-bmi-tag hs-tone-bg-{{ r.bmi_tone }}">{{ r.bmi_label }}</div>
+                  <p class="hs-bmi-note">
+                    Calculated as weight (kg) &divide; height (m)&sup2; from the
+                    details you provided.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== MODEL INFO STRIP ===== -->
+        <div class="hs-report-footer-card mt-4" data-reveal>
+          <div class="row align-items-center g-3">
+            <div class="col-md-8">
+              <h6><i class="bi bi-diagram-3 me-2"></i>How this was calculated</h6>
+              <p class="mb-0">
+                Your age, gender, insurance cover and calculated BMI were
+                passed into a trained <strong>Random Forest Regressor</strong>,
+                which learned premium patterns from historical data to
+                produce this estimate.
+              </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <a href="{% url 'predictor:about' %}" class="btn hs-btn-outline">
+                About the Model
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 mb-3" data-reveal>
+          <a href="{% url 'predictor:predict' %}" class="btn hs-btn-primary btn-lg px-5">
+            <i class="bi bi-arrow-repeat me-1"></i> Predict Again
+          </a>
+        </div>
+
+        <p class="hs-disclaimer text-center">
+          This is an AI-generated estimate for demonstration purposes and
+          is not an official insurance quote.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

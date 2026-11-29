@@ -1,0 +1,157 @@
+{% extends 'predictor/base.html' %}
+{% block title %}Predict Premium — HealthShield AI{% endblock %}
+{% block content %}
+
+<section class="hs-form-hero">
+  <div class="container">
+    <div class="text-center" data-reveal>
+      <span class="hs-eyebrow">Predict Premium</span>
+      <h1 class="hs-section-title">Tell us a little about yourself</h1>
+      <p class="hs-section-sub mx-auto">Five quick fields is all our AI model needs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hs-section pt-0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="hs-form-card" data-reveal>
+          <form method="post" action="{% url 'predictor:predict' %}" id="hsPredictForm" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label for="{{ form.age.id_for_label }}" class="hs-label">
+                  <i class="bi bi-person-fill me-1"></i> Age
+                </label>
+                {{ form.age }}
+                {% if form.age.errors %}<div class="hs-error">{{ form.age.errors.0 }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-6">
+                <label for="{{ form.gender.id_for_label }}" class="hs-label">
+                  <i class="bi bi-gender-ambiguous me-1"></i> Gender
+                </label>
+                {{ form.gender }}
+                {% if form.gender.errors %}<div class="hs-error">{{ form.gender.errors.0 }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-6">
+                <label for="{{ form.height.id_for_label }}" class="hs-label">
+                  <i class="bi bi-arrows-vertical me-1"></i> Height (cm)
+                </label>
+                {{ form.height }}
+                {% if form.height.errors %}<div class="hs-error">{{ form.height.errors.0 }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-6">
+                <label for="{{ form.weight.id_for_label }}" class="hs-label">
+                  <i class="bi bi-speedometer2 me-1"></i> Weight (kg)
+                </label>
+                {{ form.weight }}
+                {% if form.weight.errors %}<div class="hs-error">{{ form.weight.errors.0 }}</div>{% endif %}
+              </div>
+
+              <div class="col-12">
+                <label for="{{ form.cover.id_for_label }}" class="hs-label">
+                  <i class="bi bi-shield-check me-1"></i> Health Insurance Cover
+                </label>
+                {{ form.cover }}
+                {% if form.cover.errors %}<div class="hs-error">{{ form.cover.errors.0 }}</div>{% endif %}
+              </div>
+            </div>
+
+            <div class="hs-bmi-live mt-4" id="hsBmiLive" hidden>
+              <i class="bi bi-heart-pulse-fill me-2"></i>
+              Live BMI preview: <strong id="hsBmiLiveValue">—</strong>
+            </div>
+
+            <button type="submit" class="btn hs-btn-primary btn-lg w-100 mt-4" id="hsSubmitBtn">
+              Predict My Premium <i class="bi bi-magic ms-1"></i>
+            </button>
+            <p class="hs-form-note mt-3 text-center">
+              <i class="bi bi-info-circle me-1"></i>
+              Your BMI is calculated automatically — no need to enter it.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREMIUM LOADING OVERLAY ===== -->
+<div class="hs-loading-overlay" id="hsLoadingOverlay">
+  <div class="hs-loading-content">
+    <div class="hs-loading-orb">
+      <div class="hs-loading-ring"></div>
+      <div class="hs-loading-ring hs-loading-ring-2"></div>
+      <i class="bi bi-shield-plus"></i>
+    </div>
+    <h4 class="hs-loading-title">Analyzing your health profile</h4>
+    <ul class="hs-loading-steps" id="hsLoadingSteps">
+      <li data-step="0"><i class="bi bi-check-circle-fill"></i> Validating your details</li>
+      <li data-step="1"><i class="bi bi-check-circle-fill"></i> Calculating BMI</li>
+      <li data-step="2"><i class="bi bi-check-circle-fill"></i> Running Random Forest model</li>
+      <li data-step="3"><i class="bi bi-check-circle-fill"></i> Preparing your report</li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Live BMI preview as the user types
+  (function () {
+    const heightInput = document.getElementById('{{ form.height.id_for_label }}');
+    const weightInput = document.getElementById('{{ form.weight.id_for_label }}');
+    const bmiBox = document.getElementById('hsBmiLive');
+    const bmiValue = document.getElementById('hsBmiLiveValue');
+
+    function updateBmi() {
+      const h = parseFloat(heightInput.value);
+      const w = parseFloat(weightInput.value);
+      if (h > 0 && w > 0) {
+        const bmi = w / Math.pow(h / 100, 2);
+        bmiValue.textContent = bmi.toFixed(1);
+        bmiBox.hidden = false;
+      } else {
+        bmiBox.hidden = true;
+      }
+    }
+    if (heightInput && weightInput) {
+      heightInput.addEventListener('input', updateBmi);
+      weightInput.addEventListener('input', updateBmi);
+    }
+  })();
+
+  // Premium loading overlay sequence on submit
+  (function () {
+    const form = document.getElementById('hsPredictForm');
+    const overlay = document.getElementById('hsLoadingOverlay');
+    const submitBtn = document.getElementById('hsSubmitBtn');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) return; // let native validation handle it
+
+      e.preventDefault();
+      submitBtn.disabled = true;
+      overlay.classList.add('hs-active');
+
+      const steps = overlay.querySelectorAll('.hs-loading-steps li');
+      let i = 0;
+      const stepInterval = setInterval(function () {
+        if (steps[i]) steps[i].classList.add('hs-step-done');
+        i++;
+        if (i >= steps.length) {
+          clearInterval(stepInterval);
+          setTimeout(function () { form.submit(); }, 350);
+        }
+      }, 420);
+    });
+  })();
+</script>
+{% endblock %}

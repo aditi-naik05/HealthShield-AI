@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+staticfiles/
+.env
+venv/
+env/
+*.egg-info/
+.DS_Store

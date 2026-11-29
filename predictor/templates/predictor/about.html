@@ -1,0 +1,97 @@
+{% extends 'predictor/base.html' %}
+{% block title %}About the AI — HealthShield AI{% endblock %}
+{% block content %}
+
+<section class="hs-form-hero">
+  <div class="container text-center" data-reveal>
+    <span class="hs-eyebrow"><i class="bi bi-robot me-1"></i> Under The Hood</span>
+    <h1 class="hs-section-title">About HealthShield AI</h1>
+    <p class="hs-section-sub mx-auto">A closer look at the model and reasoning behind every prediction.</p>
+  </div>
+</section>
+
+<section class="hs-section pt-0">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <div class="hs-about-card" data-reveal>
+          <h3><i class="bi bi-lightbulb-fill me-2"></i>What HealthShield AI does</h3>
+          <p>
+            HealthShield AI estimates a person's likely annual health
+            insurance premium from five simple inputs — age, gender,
+            insurance cover, height and weight. Instead of relying on
+            fixed pricing tables, it uses a machine learning model trained
+            on historical premium data to recognize patterns that
+            influence pricing, then applies that learning to generate a
+            personalized estimate in real time.
+          </p>
+        </div>
+
+        <div class="hs-about-card" data-reveal data-reveal-delay="1">
+          <h3><i class="bi bi-diagram-3-fill me-2"></i>How the prediction works</h3>
+          <div class="row g-4 mt-1">
+            <div class="col-md-3 col-6">
+              <div class="hs-mini-step">
+                <div class="hs-mini-num">1</div>
+                <p>You submit your age, gender, cover amount, height and weight.</p>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="hs-mini-step">
+                <div class="hs-mini-num">2</div>
+                <p>The app calculates your BMI from height and weight automatically.</p>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="hs-mini-step">
+                <div class="hs-mini-num">3</div>
+                <p>Your profile is passed, in a fixed feature order, into the trained model.</p>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="hs-mini-step">
+                <div class="hs-mini-num">4</div>
+                <p>The model outputs a predicted premium, shown in your report.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hs-about-card" data-reveal data-reveal-delay="2">
+          <h3><i class="bi bi-tree-fill me-2"></i>Why a Random Forest model</h3>
+          <p>
+            A Random Forest Regressor builds many decision trees on
+            different slices of the training data and averages their
+            predictions together. This makes it well suited to premium
+            estimation because it naturally captures non-linear
+            relationships — like how age and BMI can interact to affect
+            pricing — while staying resistant to overfitting compared to
+            a single decision tree.
+          </p>
+        </div>
+
+        <div class="hs-about-card" data-reveal data-reveal-delay="3">
+          <h3><i class="bi bi-code-slash me-2"></i>Technology used</h3>
+          <div class="hs-tech-grid">
+            <div class="hs-tech-pill"><i class="bi bi-server me-2"></i>Django</div>
+            <div class="hs-tech-pill"><i class="bi bi-diagram-3 me-2"></i>Scikit-Learn</div>
+            <div class="hs-tech-pill"><i class="bi bi-grid-3x3 me-2"></i>NumPy</div>
+            <div class="hs-tech-pill"><i class="bi bi-table me-2"></i>Pandas</div>
+            <div class="hs-tech-pill"><i class="bi bi-box-seam me-2"></i>Pickle</div>
+            <div class="hs-tech-pill"><i class="bi bi-bootstrap me-2"></i>Bootstrap 5</div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 mb-3" data-reveal>
+          <a href="{% url 'predictor:predict' %}" class="btn hs-btn-primary btn-lg px-5">
+            Try It Yourself <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

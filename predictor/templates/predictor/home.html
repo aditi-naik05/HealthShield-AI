@@ -1,0 +1,195 @@
+{% extends 'predictor/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="hs-hero">
+  <div class="hs-hero-glow hs-hero-glow-1"></div>
+  <div class="hs-hero-glow hs-hero-glow-2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6" data-reveal>
+        <span class="hs-eyebrow"><i class="bi bi-stars me-1"></i> AI-Powered Insurance Intelligence</span>
+        <h1 class="hs-hero-title">Know your health insurance premium <span class="hs-text-gradient">before you apply.</span></h1>
+        <p class="hs-hero-sub">
+          HealthShield AI uses a trained Random Forest machine learning model
+          to instantly estimate your annual health insurance premium from a
+          few simple details — no paperwork, no waiting, no guesswork.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{% url 'predictor:predict' %}" class="btn hs-btn-primary btn-lg px-4">
+            Predict My Premium <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="{% url 'predictor:about' %}" class="btn hs-btn-outline btn-lg px-4">
+            How It Works
+          </a>
+        </div>
+        <div class="hs-hero-stats d-flex flex-wrap gap-4 mt-5">
+          <div>
+            <div class="hs-stat-num">&lt; 2s</div>
+            <div class="hs-stat-label">Prediction Time</div>
+          </div>
+          <div>
+            <div class="hs-stat-num">Random Forest</div>
+            <div class="hs-stat-label">ML Model</div>
+          </div>
+          <div>
+            <div class="hs-stat-num">100%</div>
+            <div class="hs-stat-label">Instant &amp; Free</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-reveal data-reveal-delay="1">
+        <div class="hs-hero-card">
+          <div class="hs-hero-card-top">
+            <span><i class="bi bi-activity me-1"></i> Live Estimate</span>
+            <span class="hs-badge-live">AI Model Ready</span>
+          </div>
+          <div class="hs-hero-metric">
+            <span class="hs-hero-metric-label">Estimated Annual Premium</span>
+            <span class="hs-hero-metric-value">₹18,420</span>
+          </div>
+          <div class="hs-hero-row">
+            <div class="hs-hero-chip"><i class="bi bi-person"></i> Age 32</div>
+            <div class="hs-hero-chip"><i class="bi bi-gender-ambiguous"></i> Female</div>
+            <div class="hs-hero-chip"><i class="bi bi-heart-pulse"></i> BMI 22.4</div>
+            <div class="hs-hero-chip"><i class="bi bi-shield-check"></i> ₹10L Cover</div>
+          </div>
+          <div class="hs-hero-bars">
+            <div class="hs-bar" style="--h:38%"></div>
+            <div class="hs-bar" style="--h:62%"></div>
+            <div class="hs-bar" style="--h:48%"></div>
+            <div class="hs-bar" style="--h:80%"></div>
+            <div class="hs-bar" style="--h:56%"></div>
+            <div class="hs-bar" style="--h:70%"></div>
+            <div class="hs-bar" style="--h:44%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST STRIP ===== -->
+<section class="hs-trust-strip">
+  <div class="container d-flex flex-wrap justify-content-center gap-4 gap-md-5">
+    <span><i class="bi bi-cpu me-2"></i>Scikit-Learn</span>
+    <span><i class="bi bi-diagram-3 me-2"></i>Random Forest Regressor</span>
+    <span><i class="bi bi-lightning-charge me-2"></i>Django Backend</span>
+    <span><i class="bi bi-graph-up-arrow me-2"></i>NumPy &amp; Pandas</span>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="hs-section">
+  <div class="container">
+    <div class="text-center mb-5" data-reveal>
+      <span class="hs-eyebrow">Why HealthShield AI</span>
+      <h2 class="hs-section-title">Built for clarity, speed, and trust</h2>
+      <p class="hs-section-sub mx-auto">
+        A focused product experience wrapped around a single, reliable idea:
+        give people an honest, instant sense of their premium.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-reveal>
+        <div class="hs-feature-card">
+          <div class="hs-feature-icon hs-icon-blue"><i class="bi bi-lightning-charge-fill"></i></div>
+          <h5>Instant Predictions</h5>
+          <p>Get your estimated annual premium in seconds — powered by a trained Random Forest model running right on the server.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-reveal data-reveal-delay="1">
+        <div class="hs-feature-card">
+          <div class="hs-feature-icon hs-icon-teal"><i class="bi bi-heart-pulse-fill"></i></div>
+          <h5>Automatic BMI Insight</h5>
+          <p>Just enter your height and weight — HealthShield AI calculates your BMI and health category automatically.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-reveal data-reveal-delay="2">
+        <div class="hs-feature-icon-wrap"></div>
+        <div class="hs-feature-card">
+          <div class="hs-feature-icon hs-icon-violet"><i class="bi bi-shield-lock-fill"></i></div>
+          <h5>Private &amp; Transparent</h5>
+          <p>Your inputs are only used to generate your estimate. Every prediction comes with a clear, readable health summary.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="hs-section hs-section-alt">
+  <div class="container">
+    <div class="text-center mb-5" data-reveal>
+      <span class="hs-eyebrow">The Process</span>
+      <h2 class="hs-section-title">How it works</h2>
+      <p class="hs-section-sub mx-auto">From details to decision in four simple steps.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 col-6" data-reveal>
+        <div class="hs-step-card">
+          <div class="hs-step-num">01</div>
+          <h6>Enter Your Details</h6>
+          <p>Age, gender, cover amount, height and weight.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-reveal data-reveal-delay="1">
+        <div class="hs-step-card">
+          <div class="hs-step-num">02</div>
+          <h6>BMI Is Calculated</h6>
+          <p>We compute your BMI automatically from height &amp; weight.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-reveal data-reveal-delay="2">
+        <div class="hs-step-card">
+          <div class="hs-step-num">03</div>
+          <h6>Model Runs</h6>
+          <p>Our Random Forest model processes your profile instantly.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-reveal data-reveal-delay="3">
+        <div class="hs-step-card">
+          <div class="hs-step-num">04</div>
+          <h6>Get Your Report</h6>
+          <p>View your premium estimate and a full health summary.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT AI TEASER ===== -->
+<section class="hs-section">
+  <div class="container">
+    <div class="hs-cta-panel row align-items-center g-4">
+      <div class="col-lg-8" data-reveal>
+        <span class="hs-eyebrow hs-eyebrow-light">Under The Hood</span>
+        <h3 class="hs-cta-title">Powered by a real, trained Random Forest model</h3>
+        <p class="hs-cta-sub">
+          No mock numbers. HealthShield AI loads an actual trained
+          <code>rf_model.pkl</code> and runs a genuine prediction against
+          your inputs every single time.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="1">
+        <a href="{% url 'predictor:about' %}" class="btn hs-btn-light btn-lg px-4">
+          Learn About the Model
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="hs-final-cta">
+  <div class="container text-center" data-reveal>
+    <h2 class="hs-final-cta-title">Ready to see your premium?</h2>
+    <p class="hs-final-cta-sub">It takes less than a minute — and it's completely free.</p>
+    <a href="{% url 'predictor:predict' %}" class="btn hs-btn-primary btn-lg px-5 mt-2">
+      Get My Prediction <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</section>
+
+{% endblock %}

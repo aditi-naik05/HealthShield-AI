@@ -1,0 +1,6 @@
+Django>=4.2,<5.1
+numpy>=1.26
+scikit-learn>=1.6.1
+pandas>=2.0
+gunicorn
+whitenoise
